@@ -6,7 +6,7 @@ metadata:
 spec:
   project: taskflow
   source:
-    repoURL: REPLACE_WITH_TASKFLOW_GITOPS_REPOSITORY_URL
+    repoURL: https://github.com/Edekiagbi/taskflow-gitops.git
     targetRevision: main
     path: overlays/development
   destination:
