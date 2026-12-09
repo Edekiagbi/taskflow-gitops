@@ -13,9 +13,9 @@ resources:
   - backend-hpa.yaml
   - ingress.yaml
 images:
-  - name: DOCKERHUB_USERNAME/taskflow-backend
-    newName: DOCKERHUB_USERNAME/taskflow-backend
+  - name: abrahamagbi49/taskflow-backend
+    newName: abrahamagbi49/taskflow-backend
     newTag: sha
-  - name: DOCKERHUB_USERNAME/taskflow-frontend
-    newName: DOCKERHUB_USERNAME/taskflow-frontend
+  - name: abrahamagbi49/taskflow-frontend
+    newName: abrahamagbi49/taskflow-frontend
     newTag: sha
