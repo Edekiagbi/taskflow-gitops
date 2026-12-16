@@ -15,7 +15,7 @@ resources:
 images:
   - name: abrahamagbi49/taskflow-backend
     newName: abrahamagbi49/taskflow-backend
-    newTag: f8bf4afce8294b62a82eb2de5819a28bf7874cfc
+    newTag: 24e513f395108e0d120dfe3360c3e88047e4538c
   - name: abrahamagbi49/taskflow-frontend
     newName: abrahamagbi49/taskflow-frontend
-    newTag: f8bf4afce8294b62a82eb2de5819a28bf7874cfc
+    newTag: 24e513f395108e0d120dfe3360c3e88047e4538c
