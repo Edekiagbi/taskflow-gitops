@@ -1,7 +1,8 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: taskflow-backend
+  name: taskflow-frontend
   namespace: taskflow
 spec:
   replicas: 2
@@ -12,54 +13,47 @@ spec:
       maxSurge: 1
   selector:
     matchLabels:
-      app: taskflow-backend
+      app: taskflow-frontend
   template:
     metadata:
       labels:
-        app: taskflow-backend
+        app: taskflow-frontend
     spec:
-      serviceAccountName: taskflow-secrets
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
+        runAsUser: 101
+        fsGroup: 101
+        fsGroupChangePolicy: OnRootMismatch
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: backend
-          image: abrahamagbi49/taskflow-backend:sha
-          imagePullPolicy: IfNotPresent
+        - name: frontend
+          image: abrahamagbi49/taskflow-frontend:sha
           ports:
-            - containerPort: 4000
-          envFrom:
-            - configMapRef:
-                name: taskflow-config
-          env:
-            - name: DATABASE_URL
-              valueFrom:
-                secretKeyRef:
-                  name: taskflow-secrets
-                  key: DATABASE_URL
-            - name: JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: taskflow-secrets
-                  key: JWT_SECRET
+            - containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
           resources:
             requests:
-              cpu: 100m
-              memory: 128Mi
+              cpu: 50m
+              memory: 64Mi
             limits:
-              cpu: 500m
-              memory: 512Mi
+              cpu: 200m
+              memory: 128Mi
           readinessProbe:
             httpGet:
               path: /health
-              port: 4000
-            initialDelaySeconds: 10
+              port: 8080
+            initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
-              port: 4000
-            initialDelaySeconds: 30
+              port: 8080
+            initialDelaySeconds: 15
             periodSeconds: 20
+      volumes:
+        - name: nginx-cache
+          emptyDir: {}
