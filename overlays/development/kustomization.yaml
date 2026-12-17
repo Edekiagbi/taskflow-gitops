@@ -8,7 +8,7 @@ patches:
 images:
   - name: abrahamagbi49/taskflow-backend
     newName: abrahamagbi49/taskflow-backend
-    newTag: 2f33487bdde0382a7c887467c18df82229c1895f
+    newTag: 4fd682f0461c06a16a70401ffe1bc92bf5dd020b
   - name: abrahamagbi49/taskflow-frontend
     newName: abrahamagbi49/taskflow-frontend
-    newTag: 2f33487bdde0382a7c887467c18df82229c1895f
+    newTag: 4fd682f0461c06a16a70401ffe1bc92bf5dd020b
