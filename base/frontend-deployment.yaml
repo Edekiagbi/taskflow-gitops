@@ -21,13 +21,22 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
+        fsGroup: 101
+        fsGroupChangePolicy: OnRootMismatch
         seccompProfile:
           type: RuntimeDefault
+
       containers:
         - name: frontend
           image: abrahamagbi49/taskflow-frontend:sha
           ports:
             - containerPort: 8080
+              protocol: TCP
+
+          volumeMounts:
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+
           resources:
             requests:
               cpu: 50m
@@ -35,15 +44,21 @@ spec:
             limits:
               cpu: 200m
               memory: 128Mi
+
           readinessProbe:
             httpGet:
               path: /health
               port: 8080
             initialDelaySeconds: 5
             periodSeconds: 10
+
           livenessProbe:
             httpGet:
               path: /health
               port: 8080
             initialDelaySeconds: 15
             periodSeconds: 20
+
+      volumes:
+        - name: nginx-cache
+          emptyDir: {}
